@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete</title>
+</head>
+<body>
+    <a href="/login">login</a>
+    <a href="/signup">signup</a>
+    <h1>Hii from delete page</h1>
+
+    <input type="text" placeholder="email" id="email">
+     <input type="password" placeholder="password" id="password">
+    <input type="submit" id="submit">
+
+</body>
+
+<script>
+
+    let btn=document.getElementById('submit');
+    btn.addEventListener('click',async(event)=>{
+         event.preventDefault();
+
+        let email=document.getElementById('email').value;
+        let password=document.getElementById('password').value;
+
+        let userData={email,password};
+
+        email=document.getElementById('email').value="";
+        password=document.getElementById('password').value="";
+
+        const ftch=await fetch('/delete',{
+            method:'DELETE',
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify(userData)
+
+        })
+
+        let res=await ftch.json();
+        alert(res.message);
+
+        
+
+    })
+
+</script>
+</html>
